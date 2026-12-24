@@ -1,0 +1,102 @@
+schema_version: 1
+
+context:
+  version: "0.3.26"
+  # pandoc library version cabal builds against (conda's pandoc ships only the exe)
+  pandoc_version: "3.13"
+  # best place to check the version constraint is https://hackage.haskell.org/package/pandoc-crossref
+  pandoc_min_version: "3.12"
+  pandoc_max_version: "3.14"
+
+package:
+  name: pandoc-crossref
+  version: ${{ version }}
+
+source:
+  url: https://hackage.haskell.org/package/pandoc-crossref-${{ version }}/pandoc-crossref-${{ version }}.tar.gz
+  sha256: e0fe608d8d0f89ff709525c0a52345175c64d6186ac40096cee343638e852a71
+
+build:
+  number: 2
+  script:
+    file: build.sh
+    env:
+      pandoc_version: ${{ pandoc_version }}
+
+requirements:
+  build:
+    # on non-unix, ghc brings its own mingw toolchain
+    - if: unix
+      then:
+        - ${{ compiler('c') }}
+        - ${{ stdlib('c') }}
+        - pkgconf
+    # ghc calls <triple>-clang++ for C++ sources (e.g. digest); ghc does not pull it in
+    - if: linux
+      then:
+        - clangxx_${{ target_platform }}
+    - if: osx
+      then:
+        - ${{ compiler('cxx') }}
+    # pandoc-crossref needs base >=4.19 (ghc >=9.8); 9.10.3 build 4 has the win GHCi fix
+    - ghc ==9.10.3 *_4
+    - cabal ==3.18.2.0
+    - if: not unix
+      then:
+        - m2-bash
+        - m2-tar
+        - m2-findutils
+        - m2-coreutils
+        - m2-grep
+        - m2-gzip
+        - m2-sed
+        - m2-gawk
+        - m2-diffutils
+  host:
+    - zlib
+    - if: unix
+      then:
+        - gmp
+        - libiconv
+        - libffi
+  run:
+    - pandoc >=${{ pandoc_min_version }},<${{ pandoc_max_version }}
+
+tests:
+  - script:
+      - pandoc-crossref --help
+      - pandoc-crossref --version
+  - requirements:
+      run:
+        - pandoc
+        - python
+    files:
+      recipe:
+        - test_crossref.py
+    script:
+      - python test_crossref.py
+  - package_contents:
+      bin:
+        - pandoc-crossref
+
+about:
+  homepage: https://github.com/lierdakil/pandoc-crossref/
+  # see https://github.com/lierdakil/pandoc-crossref#license
+  license: GPL-2.0-only
+  license_file:
+    - LICENSE
+    - licenses/LICENSE.roman-numerals
+    - library_licenses/
+  summary: Pandoc filter for cross-references
+  description: |
+    pandoc-crossref is a pandoc filter for numbering figures, equations,
+    tables and cross-references to them.
+  documentation: https://lierdakil.github.io/pandoc-crossref/
+  repository: https://hackage.haskell.org/package/pandoc-crossref/
+
+extra:
+  recipe-maintainers:
+    - kiwi0fruit
+    - mfansler
+    - knaaptime
+    - ickc
