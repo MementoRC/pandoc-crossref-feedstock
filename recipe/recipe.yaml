@@ -38,8 +38,8 @@ requirements:
     - if: osx
       then:
         - ${{ compiler('cxx') }}
-    # pandoc-crossref needs base >=4.19 (ghc >=9.8); 9.10.3 build 4 has the win GHCi fix
-    - ghc ==9.10.3 *_4
+    # pandoc-crossref needs base >=4.19 (ghc >=9.8); win TH needs a 9.10.3 build with ghcshim (build 5+)
+    - ghc ==9.10.3
     - cabal ==3.18.2.0
     - if: not unix
       then:
@@ -53,12 +53,12 @@ requirements:
         - m2-gawk
         - m2-diffutils
   host:
-    - zlib
     - if: unix
       then:
         - gmp
         - libiconv
         - libffi
+        - zlib
   run:
     - pandoc >=${{ pandoc_min_version }},<${{ pandoc_max_version }}
 

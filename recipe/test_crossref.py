@@ -14,4 +14,5 @@ out = subprocess.run(
     encoding="utf-8",
 ).stdout
 print(out)
-assert "fig. 1" in out.lower(), out
+out_norm = out.lower().replace("\u00a0", " ")
+assert "fig. 1" in out_norm, out
