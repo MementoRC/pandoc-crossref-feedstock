@@ -5,13 +5,16 @@ Feedstock license: [BSD-3-Clause](https://github.com/conda-forge/pandoc-crossref
 
 Home: https://github.com/lierdakil/pandoc-crossref/
 
-Package license: GPL-2.0-or-later
+Package license: GPL-2.0-only
 
 Summary: Pandoc filter for cross-references
 
 Development: https://hackage.haskell.org/package/pandoc-crossref/
 
 Documentation: https://lierdakil.github.io/pandoc-crossref/
+
+pandoc-crossref is a pandoc filter for numbering figures, equations,
+tables and cross-references to them.
 
 Current build status
 ====================
@@ -42,13 +45,6 @@ Current build status
               <td>
                 <a href="https://dev.azure.com/conda-forge/feedstock-builds/_build/latest?definitionId=6095&branchName=main">
                   <img src="https://dev.azure.com/conda-forge/feedstock-builds/_apis/build/status/pandoc-crossref-feedstock?branchName=main&jobName=osx&configuration=osx%20osx_64_" alt="variant">
-                </a>
-              </td>
-            </tr><tr>
-              <td>osx_arm64</td>
-              <td>
-                <a href="https://dev.azure.com/conda-forge/feedstock-builds/_build/latest?definitionId=6095&branchName=main">
-                  <img src="https://dev.azure.com/conda-forge/feedstock-builds/_apis/build/status/pandoc-crossref-feedstock?branchName=main&jobName=osx&configuration=osx%20osx_arm64_" alt="variant">
                 </a>
               </td>
             </tr>
